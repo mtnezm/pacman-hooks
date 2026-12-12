@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = *
+
+[Action]
+Description = Checking for unmerged .pacnew/.pacsave files...
+Depends = pacman-contrib
+When = PostTransaction
+Exec = /usr/bin/bash -c "out=$(/usr/bin/pacdiff -o) && [[ -n $out ]] && printf '==> WARNING: %s\n' 'Unmerged .pacnew/.pacsave files found (run pacdiff to merge):' && printf '%s\n' \"$out\" | sed 's/^/  -> /' || true"

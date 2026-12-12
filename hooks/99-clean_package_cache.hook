@@ -9,4 +9,4 @@ Target = *
 Description = Cleaning old packages from cache...
 Depends = pacman-contrib
 When = PostTransaction
-Exec = /usr/bin/paccache -rk 2
+Exec = /usr/bin/bash -c "/usr/bin/paccache -rk 2; /usr/bin/paccache -ruk 0"
