@@ -4,6 +4,7 @@ Operation = Upgrade
 Operation = Remove
 Type = Path
 Target = boot/*
+Target = usr/lib/modules/*/vmlinuz
 
 [Action]
 Description = Syncing file system on /boot...

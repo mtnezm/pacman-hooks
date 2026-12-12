@@ -1,6 +1,6 @@
 [Trigger]
 Operation = Upgrade
-Type = File
+Type = Path
 Target = usr/lib/*
 Target = usr/lib32/*
 
@@ -8,4 +8,4 @@ Target = usr/lib32/*
 Description = Checking for stale library file handles...
 Depends = overdue
 When = PostTransaction
-Exec = /bin/overdue
+Exec = /usr/bin/overdue
